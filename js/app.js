@@ -1,5 +1,13 @@
 const $ = (id) => document.getElementById(id);
 
+// ---------- Loader ----------
+const loaderEl = document.getElementById("loader");
+function showLoader(light = true) {
+  loaderEl.classList.toggle("page", light);   // light = page badalte waqt halka loader
+  loaderEl.classList.remove("hide");
+}
+function hideLoader() { loaderEl.classList.add("hide"); }
+
 // Chhota message popup
 function toast(msg, isError = false) {
   const t = $("toast");
@@ -9,23 +17,37 @@ function toast(msg, isError = false) {
   toast._t = setTimeout(() => t.classList.add("hidden"), 3000);
 }
 
-// Page (Dashboard / Settings) badlo
+// Page badlo
 function showView(name) {
-  const popup = name === "machine-add";
-const popupOf = { "machine-add": "view-machines", "brand-add": "view-brands", "category-add": "view-categories" };
+  const popupOf = { "machine-add": "view-machines", "brand-add": "view-brands", "category-add": "view-categories" };
   document.querySelectorAll(".view").forEach((v) => {
-    const keep = popupOf[name] === v.id;
-    v.classList.toggle("hidden", !keep);
+    v.classList.toggle("hidden", popupOf[name] !== v.id);
   });
   $("view-" + name).classList.remove("hidden");
   document.querySelectorAll(".navbtn").forEach((b) =>
     b.classList.toggle("active", b.dataset.view === name)
   );
-  $("machineMenuBtn").classList.toggle("active", ["brands", "brand-add", "machine-add", "machines", "machine-detail", "categories", "category-add"].includes(name));
+  $("machineMenuBtn").classList.toggle("active",
+    ["brands", "brand-add", "machine-add", "machines", "machine-detail", "categories", "category-add"].includes(name));
   $("machineDropdown").classList.remove("open");
-  if (name === "dashboard") loadDashboard();
+
+  // Page badalte waqt halka loader
+  const reload = {
+    dashboard: loadDashboard,
+    docs: loadDocs,
+    parties: loadParties,
+    items: loadItems,
+    brands: loadBrands,
+    machines: loadMachines,
+    categories: loadCategories,
+  }[name];
+  if (reload) {
+    showLoader(true);
+    Promise.resolve(reload()).finally(() => setTimeout(hideLoader, 250));
+  }
 }
-// Upar ke tab buttons (Dashboard, Settings, Parties, Items, Documents, + New)
+
+// Upar ke tab buttons
 document.querySelectorAll(".navbtn").forEach((b) =>
   b.addEventListener("click", () => showView(b.dataset.view))
 );
@@ -43,7 +65,7 @@ function showScreen(session) {
   $("loginScreen").classList.toggle("hidden", !!session);
   $("appScreen").classList.toggle("hidden", !session);
   if (session && loadedFor !== session.user.id) {
-    loadedFor = session.user.id;    
+    loadedFor = session.user.id;
     loadSettings();
     loadMasters();
     loadDocs();
@@ -52,14 +74,6 @@ function showScreen(session) {
     loadDashboard();
   }
   if (!session) loadedFor = null;
-}
-
-// Database check
-async function testDatabase() {
-  const { count, error } = await sb.from("documents").select("*", { count: "exact", head: true });
-  const el = $("dbStatus");
-  if (error) { el.textContent = " Database error: " + error.message; el.className = "error"; }
-  else { el.textContent = " Database connected! Documents: " + count; el.className = "ok"; }
 }
 
 // Login
@@ -74,4 +88,7 @@ $("loginForm").addEventListener("submit", async (e) => {
 
 $("logoutBtn").addEventListener("click", () => authApi.logout());
 sb.auth.onAuthStateChange((_e, session) => showScreen(session));
-authApi.getSession().then(showScreen);  
+
+// Pehli baar app khulne par poora loader, session check ke baad hatao
+showLoader(false);
+authApi.getSession().then(showScreen).finally(() => setTimeout(hideLoader, 400));

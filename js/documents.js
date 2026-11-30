@@ -310,7 +310,7 @@ $d("docForm").addEventListener("submit", async (e) => {
     const r = await documentsApi.nextNo(wo ? "wo" : type);
     if (r.error) { btn.disabled = false; return toast("Number error: " + r.error.message, true); }
     if (wo) {
-      row.doc_no = "#ZD" + String(r.data).padStart(2, "0");
+      row.doc_no = "ZD#" + String(r.data).padStart(2, "0");
       row.data.wo.woNo = row.doc_no;     // Work Order No
       row.data.wo.badge = row.doc_no;    // bada badge text (same)
     } else {

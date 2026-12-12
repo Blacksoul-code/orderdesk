@@ -477,3 +477,41 @@ tr.sec-row input { font-weight: 700; margin: 0; }
 @media (max-width: 900px) {
   [data-theme="dark"] .brand { background: #fff; border-radius: 10px; padding: 4px 8px; }
 }
+
+/* ===== Logo: light / dark ===== */
+.logo-dark { display: none; }
+[data-theme="dark"] .logo-light { display: none; }
+[data-theme="dark"] .logo-dark { display: block; }
+
+@media (min-width: 901px) {
+  /* Sidebar hamesha dark hai, isliye dark logo, safed box nahi */
+  #appScreen .brand {
+    background: transparent;
+    box-shadow: none;
+    padding: 6px 4px 12px;
+    border-radius: 0;
+    border-bottom: 1px solid rgba(255,255,255,.08);
+  }
+  #appScreen .brand .logo-light { display: none !important; }
+  #appScreen .brand .logo-dark { display: block !important; }
+  #appScreen .brandlogo {
+    width: 100%;
+    max-width: 210px;
+    max-height: 60px;
+    height: auto;
+    object-fit: contain;
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 900px) {
+  .brandlogo { height: 40px; width: auto; max-width: 180px; object-fit: contain; }
+  [data-theme="dark"] .brand { background: transparent; padding: 0; }
+}
+
+/* Login screen logo */
+.loginlogo { height: auto; width: 100%; max-width: 240px; max-height: 100px; object-fit: contain; margin: 0 auto; }
+.logo-light.loginlogo { display: block; }
+.logo-dark.loginlogo { display: none; }
+[data-theme="dark"] .logo-light.loginlogo { display: none; }
+[data-theme="dark"] .logo-dark.loginlogo { display: block; }

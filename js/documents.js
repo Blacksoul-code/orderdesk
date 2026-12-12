@@ -241,7 +241,7 @@ $d("dParty").addEventListener("change", () => {
   $d("dGstin").value = m.gstin || "";
 });
 
-$d("newDocBtn").addEventListener("click", () => startNew("order"));
+$d("newDocBtn").addEventListener("click", () => startNew("work_order"));
 $d("docCancelBtn").addEventListener("click", () => showView("docs"));
 $d("docSavePdfBtn").addEventListener("click", () => { wantPdf = true; });
 $d("docSaveBtn").addEventListener("click", () => { wantPdf = false; });
@@ -413,4 +413,4 @@ $d("pgPrev").addEventListener("click", () => { docPage--; renderDocs(); });
 $d("pgNext").addEventListener("click", () => { docPage++; renderDocs(); });
 
 // Page khulte hi form ready rakho
-startNew("order");
+startNew("work_order");

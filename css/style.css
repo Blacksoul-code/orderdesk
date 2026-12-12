@@ -515,3 +515,6 @@ tr.sec-row input { font-weight: 700; margin: 0; }
 .logo-dark.loginlogo { display: none; }
 [data-theme="dark"] .logo-light.loginlogo { display: none; }
 [data-theme="dark"] .logo-dark.loginlogo { display: block; }
+
+#themeBtn:focus, #logoutBtn:focus { outline: none; }
+#themeBtn:focus-visible, #logoutBtn:focus-visible { outline: 2px solid rgba(165,180,252,.6); outline-offset: 2px; }

@@ -25,13 +25,27 @@
 </head>
 <body>
 
-  <div id="loader" class="loader">
+ <div id="loader" class="loader">
   <div class="loader-box">
-    <img src="icons/favicon.svg" alt="" class="loader-logo" />
-    <div class="loader-ring"></div>
-    <p>Loading...</p>
+    <div class="loader-orb">
+      <span class="loader-glow"></span>
+      <svg class="loader-svg" viewBox="0 0 100 100">
+        <defs>
+          <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#3b5bdb"/><stop offset="1" stop-color="#ff7a00"/>
+          </linearGradient>
+        </defs>
+        <circle cx="50" cy="50" r="44" class="ring-bg"/>
+        <circle cx="50" cy="50" r="44" class="ring-fg"/>
+      </svg>
+      <img src="icons/favicon.svg" alt="" class="loader-logo" />
+    </div>
+    <p class="loader-title">OrderDesk</p>
+    <p class="loader-sub">Loading your workspace</p>
+    <div class="loader-bar"><i></i></div>
   </div>
 </div>
+<div id="topbarLoad" class="topload"><i></i></div>
 
   <!-- LOGIN SCREEN -->
   <section id="loginScreen" class="center hidden">

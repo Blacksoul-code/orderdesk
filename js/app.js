@@ -2,11 +2,17 @@ const $ = (id) => document.getElementById(id);
 
 // ---------- Loader ----------
 const loaderEl = document.getElementById("loader");
+const topLoad = document.getElementById("topbarLoad");
 function showLoader(light = true) {
-  loaderEl.classList.toggle("page", light);   // light = page badalte waqt halka loader
+  loaderEl.classList.toggle("page", light);
   loaderEl.classList.remove("hide");
+  if (light) { topLoad.classList.remove("done"); topLoad.classList.add("on"); }
 }
-function hideLoader() { loaderEl.classList.add("hide"); }
+function hideLoader() {
+  topLoad.classList.add("done");
+  setTimeout(() => topLoad.classList.remove("on", "done"), 300);
+  loaderEl.classList.add("hide");
+}
 
 // Chhota message popup
 function toast(msg, isError = false) {

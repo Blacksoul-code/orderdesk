@@ -111,3 +111,20 @@ $("themeBtn").addEventListener("click", () => {
   applyTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark");
 });
 applyTheme(document.documentElement.getAttribute("data-theme") || "light");
+
+// ---------- Mobile bottom nav ----------
+const moreSheet = $("moreSheet");
+function closeMore() { moreSheet.classList.add("hidden"); }
+function syncBottom(name) {
+  document.querySelectorAll("#bottomNav [data-view]").forEach((b) =>
+    b.classList.toggle("on", b.dataset.view === name));
+}
+document.querySelectorAll("#bottomNav [data-view]").forEach((b) =>
+  b.addEventListener("click", () => { closeMore(); showView(b.dataset.view); syncBottom(b.dataset.view); }));
+$("fabNew").addEventListener("click", () => { closeMore(); $("newDocBtn").click(); });
+$("moreBtn").addEventListener("click", () => moreSheet.classList.toggle("hidden"));
+moreSheet.querySelector(".moreback").addEventListener("click", closeMore);
+moreSheet.querySelectorAll("[data-view]").forEach((b) =>
+  b.addEventListener("click", () => { closeMore(); showView(b.dataset.view); syncBottom(""); }));
+$("moreTheme").addEventListener("click", () => { closeMore(); $("themeBtn").click(); });
+$("moreLogout").addEventListener("click", () => { closeMore(); $("logoutBtn").click(); });

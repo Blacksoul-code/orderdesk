@@ -640,6 +640,28 @@
   </div>
 </div>
 
+<nav id="bottomNav" class="bottomnav">
+  <button type="button" data-view="dashboard"><i class="ic ic-home"></i><span>Home</span></button>
+  <button type="button" data-view="docs"><i class="ic ic-doc"></i><span>Documents</span></button>
+  <button type="button" id="fabNew" class="fab" aria-label="New"><i class="ic ic-plus"></i></button>
+  <button type="button" data-view="parties"><i class="ic ic-users"></i><span>Parties</span></button>
+  <button type="button" id="moreBtn"><i class="ic ic-more"></i><span>More</span></button>
+</nav>
+
+<div id="moreSheet" class="moresheet hidden">
+  <div class="moreback"></div>
+  <div class="moreinner">
+    <div class="morehandle"></div>
+    <button type="button" data-view="items">Items</button>
+    <button type="button" data-view="machines">Machines</button>
+    <button type="button" data-view="brands">Brands</button>
+    <button type="button" data-view="categories">Roller Category</button>
+    <button type="button" data-view="settings">Settings</button>
+    <button type="button" id="moreTheme">Dark / Light mode</button>
+    <button type="button" id="moreLogout" class="danger">Logout</button>
+  </div>
+</div>
+
   <div id="toast" class="toast hidden"></div>
 
  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>

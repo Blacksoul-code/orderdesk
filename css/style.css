@@ -446,3 +446,34 @@ tr.sec-row input { font-weight: 700; margin: 0; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* ===== Logo fix ===== */
+@media (min-width: 901px) {
+  #appScreen .brand {
+    background: #fff;
+    border-radius: 16px;
+    padding: 14px 10px;
+    justify-content: center;
+    box-shadow: 0 8px 24px -8px rgba(0,0,0,.5), inset 0 0 0 1px rgba(255,255,255,.6);
+  }
+  #appScreen .brandlogo {
+    height: auto;
+    width: 100%;
+    max-width: 200px;
+    max-height: 64px;
+    object-fit: contain;
+  }
+}
+
+/* Login screen logo */
+.loginlogo { height: auto; width: 100%; max-width: 240px; max-height: 100px; object-fit: contain; display: block; margin: 0 auto; }
+
+/* Mobile / tablet top bar */
+@media (max-width: 900px) {
+  .brandlogo { height: 40px; width: auto; max-width: 180px; object-fit: contain; }
+}
+
+/* Dark mode me top bar logo ke peeche safed patti (mobile) */
+@media (max-width: 900px) {
+  [data-theme="dark"] .brand { background: #fff; border-radius: 10px; padding: 4px 8px; }
+}

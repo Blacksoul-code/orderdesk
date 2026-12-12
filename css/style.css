@@ -453,3 +453,12 @@ tbody tr { transition: background .12s; }
 tbody tr:hover { background: #f6f8ff; }
 .card.full h2 { font-size: 18px; }
 .container .card { border-radius: 16px; box-shadow: 0 1px 2px rgba(15,23,42,.04), 0 8px 24px -14px rgba(15,23,42,.12); }
+/* ===== Menu order ===== */
+#appScreen .nav { display: flex; }
+#newDocBtn                        { order: -1; }
+.navbtn[data-view="dashboard"]    { order: 1; }
+.navbtn[data-view="docs"]         { order: 2; }
+.navbtn[data-view="parties"]      { order: 3; }
+.navbtn[data-view="items"]        { order: 4; }
+#machineDropdown                  { order: 5; }
+.navbtn[data-view="settings"]     { order: 6; }

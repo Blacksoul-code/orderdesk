@@ -92,3 +92,16 @@ sb.auth.onAuthStateChange((_e, session) => showScreen(session));
 // Pehli baar app khulne par poora loader, session check ke baad hatao
 showLoader(false);
 authApi.getSession().then(showScreen).finally(() => setTimeout(hideLoader, 400));
+
+// ---------- Dark mode ----------
+function applyTheme(t) {
+  document.documentElement.setAttribute("data-theme", t);
+  localStorage.setItem("theme", t);
+  $("themeBtn").textContent = t === "dark" ? "☀️ Light mode" : "🌙 Dark mode";
+  const m = document.querySelector('meta[name="theme-color"]');
+  if (m) m.setAttribute("content", t === "dark" ? "#0b1220" : "#3b5bdb");
+}
+$("themeBtn").addEventListener("click", () => {
+  applyTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark");
+});
+applyTheme(document.documentElement.getAttribute("data-theme") || "light");

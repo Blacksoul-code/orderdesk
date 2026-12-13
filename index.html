@@ -9,10 +9,10 @@
   <link rel="manifest" href="manifest.json" />
 <link rel="apple-touch-icon" href="icons/icon-192.png" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="OrderDesk" />
   <link rel="icon" type="image/svg+xml" href="icons/favicon.svg" />
-  <meta name="theme-color" content="#4f46e5" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 <script>
   (function () {
@@ -49,16 +49,47 @@
 
   <!-- LOGIN SCREEN -->
   <section id="loginScreen" class="center hidden">
-    <form id="loginForm" class="card">
-    <h1>
-  <img src="icons/logo.svg" alt="OrderDesk" class="loginlogo logo-light" />
-  <img src="icons/logo-dark.svg" alt="OrderDesk" class="loginlogo logo-dark" />
-</h1>
-      <p class="muted">Please log in.</p>
-      <input type="email" id="email" placeholder="Email" required />
-      <input type="password" id="password" placeholder="Password" required />
-      <button type="submit" id="loginBtn">Login</button>
-      <p id="loginMsg" class="error"></p>
+    <div class="card authcard">
+      <h1>
+        <img src="icons/logo.svg" alt="OrderDesk" class="loginlogo logo-light" />
+        <img src="icons/logo-dark.svg" alt="OrderDesk" class="loginlogo logo-dark" />
+      </h1>
+
+      <div class="authtabs">
+        <button type="button" id="tabLogin" class="on">Login</button>
+        <button type="button" id="tabSignup">Create account</button>
+      </div>
+
+      <button type="button" id="googleBtn" class="googlebtn">
+        <svg width="18" height="18" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.6l6.7-6.7C35.6 2.4 30.2 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.8 6.1C12.3 13.5 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.2 5.5-4.7 7.2l7.5 5.8c4.4-4.1 7-10.1 7-17.5z"/><path fill="#FBBC05" d="M10.4 28.7c-.5-1.5-.8-3-.8-4.7s.3-3.2.8-4.7l-7.8-6.1C.9 16.4 0 20.1 0 24s.9 7.6 2.6 10.8l7.8-6.1z"/><path fill="#34A853" d="M24 48c6.2 0 11.4-2 15.2-5.5l-7.5-5.8c-2.1 1.4-4.7 2.3-7.7 2.3-6.3 0-11.7-4-13.6-9.8l-7.8 6.1C6.5 42.6 14.6 48 24 48z"/></svg>
+        Continue with Google
+      </button>
+
+      <div class="ordiv"><span>ya email se</span></div>
+
+      <form id="loginForm">
+        <input type="email" id="email" placeholder="Email" required />
+        <input type="password" id="password" placeholder="Password" required minlength="6" />
+        <input type="password" id="password2" placeholder="Password dobara likho" minlength="6" class="hidden" />
+        <button type="submit" id="loginBtn">Login</button>
+        <p id="loginMsg" class="error"></p>
+      </form>
+      <p class="muted" style="text-align:center;margin:8px 0 0">
+        <a href="#" id="forgotLink">Password bhool gaye?</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- GOOGLE USER: PASSWORD SET -->
+  <section id="setPassScreen" class="center hidden">
+    <form id="setPassForm" class="card authcard">
+      <h2>Password banao</h2>
+      <p class="muted">Google se login ho gaya. Ab ek password bana lo, taaki email + password se bhi login kar sako.</p>
+      <input type="password" id="spPass1" placeholder="Naya password (min 8)" minlength="8" required autocomplete="new-password" />
+      <input type="password" id="spPass2" placeholder="Dobara likho" minlength="8" required autocomplete="new-password" />
+      <button type="submit" id="spBtn">Password set karo</button>
+      <button type="button" id="spSkip" class="gray" style="margin-top:8px">Abhi nahi, baad me</button>
+      <p id="spMsg" class="error"></p>
     </form>
   </section>
 

@@ -112,8 +112,8 @@ $("loginForm").addEventListener("submit", async (e) => {
   const pass = $("password").value;
 
   if (signupMode) {
-    if (pass.length < 8) return (msg.textContent = "Password kam se kam 8 character ka ho");
-    if (pass !== $("password2").value) return (msg.textContent = "Dono password same nahi hain");
+    if (pass.length < 8) return (msg.textContent = "Password must be at least 8 characters long.");
+    if (pass !== $("password2").value) return (msg.textContent = "Passwords do not match.");
   }
   $("loginBtn").disabled = true;
   const { data, error } = signupMode ? await authApi.signup(email, pass) : await authApi.login(email, pass);
@@ -123,7 +123,7 @@ $("loginForm").addEventListener("submit", async (e) => {
   if (signupMode && !data.session) {
     // Email confirm on ho to
     msg.className = "ok";
-    msg.textContent = "Account ban gaya. Email me confirm link aaya hai, use dabao phir login karo.";
+    msg.textContent = "Account created! A confirmation link has been sent to your email. Click the link to verify your email, then log in.";
   }
 });
 
@@ -137,10 +137,10 @@ $("googleBtn").addEventListener("click", async () => {
 $("forgotLink").addEventListener("click", async (e) => {
   e.preventDefault();
   const email = $("email").value.trim();
-  if (!email) return ($("loginMsg").textContent = "Pehle email likho, phir 'Password bhool gaye' dabao");
+  if (!email) return ($("loginMsg").textContent = "Enter your email first, then click 'Forgot Password'.");
   const { error } = await authApi.reset(email);
   $("loginMsg").className = error ? "error" : "ok";
-  $("loginMsg").textContent = error ? error.message : "Password reset ka link email par bhej diya";
+  $("loginMsg").textContent = error ? error.message : "Password reset link has been sent to your email.";
 });
 
 // Google user: password set screen
@@ -155,13 +155,13 @@ function needsPassword(session) {
 $("setPassForm").addEventListener("submit", async (e) => {
   e.preventDefault();
   const a = $("spPass1").value, b = $("spPass2").value;
-  if (a.length < 8) return ($("spMsg").textContent = "Password kam se kam 8 character ka ho");
-  if (a !== b) return ($("spMsg").textContent = "Dono password same nahi hain");
+  if (a.length < 8) return ($("spMsg").textContent = "Password must be at least 8 characters long.");
+  if (a !== b) return ($("spMsg").textContent = "Passwords do not match.");
   $("spBtn").disabled = true;
   const { error } = await sb.auth.updateUser({ password: a });
   $("spBtn").disabled = false;
   if (error) return ($("spMsg").textContent = error.message);
-  toast("Password set ho gaya ✅");
+  toast("Password set successfully.");
   $("setPassScreen").classList.add("hidden");
   const s = await authApi.getSession();
   showScreen(s, true);

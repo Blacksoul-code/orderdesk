@@ -65,17 +65,17 @@
         Continue with Google
       </button>
 
-      <div class="ordiv"><span>ya email se</span></div>
+      <div class="ordiv"><span>or with email</span></div>
 
       <form id="loginForm">
         <input type="email" id="email" placeholder="Email" required />
         <input type="password" id="password" placeholder="Password" required minlength="6" />
-        <input type="password" id="password2" placeholder="Password dobara likho" minlength="6" class="hidden" />
+        <input type="password" id="password2" placeholder="Re-enter your password" minlength="6" class="hidden" />
         <button type="submit" id="loginBtn">Login</button>
         <p id="loginMsg" class="error"></p>
       </form>
       <p class="muted" style="text-align:center;margin:8px 0 0">
-        <a href="#" id="forgotLink">Password bhool gaye?</a>
+        <a href="#" id="forgotLink">Forgot Password?</a>
       </p>
     </div>
   </section>
@@ -83,12 +83,12 @@
   <!-- GOOGLE USER: PASSWORD SET -->
   <section id="setPassScreen" class="center hidden">
     <form id="setPassForm" class="card authcard">
-      <h2>Password banao</h2>
-      <p class="muted">Google se login ho gaya. Ab ek password bana lo, taaki email + password se bhi login kar sako.</p>
-      <input type="password" id="spPass1" placeholder="Naya password (min 8)" minlength="8" required autocomplete="new-password" />
-      <input type="password" id="spPass2" placeholder="Dobara likho" minlength="8" required autocomplete="new-password" />
-      <button type="submit" id="spBtn">Password set karo</button>
-      <button type="button" id="spSkip" class="gray" style="margin-top:8px">Abhi nahi, baad me</button>
+      <h2>Create Password</h2>
+      <p class="muted">You've logged in with Google. Now create a password to log in with your email and password.</p>
+      <input type="password" id="spPass1" placeholder="New password (min 8)" minlength="8" required autocomplete="new-password" />
+      <input type="password" id="spPass2" placeholder="Re-enter your password" minlength="8" required autocomplete="new-password" />
+      <button type="submit" id="spBtn">Set Password</button>
+      <button type="button" id="spSkip" class="gray" style="margin-top:8px">Not now, maybe later</button>
       <p id="spMsg" class="error"></p>
     </form>
   </section>

@@ -36,6 +36,7 @@ function showView(name) {
   $("machineMenuBtn").classList.toggle("active",
     ["brands", "brand-add", "machine-add", "machines", "machine-detail", "categories", "category-add"].includes(name));
   $("machineDropdown").classList.remove("open");
+    $("profileChip").classList.toggle("on", name === "profile");
 
   // Page badalte waqt halka loader
   const reload = {
@@ -78,6 +79,7 @@ function showScreen(session) {
     loadMachineData();
     loadCategories();
     loadDashboard();
+    loadProfile();
   }
   if (!session) loadedFor = null;
 }

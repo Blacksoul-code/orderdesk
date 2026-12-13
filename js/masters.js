@@ -58,7 +58,7 @@ function renderParties() {
       .some((v) => (v || "").toLowerCase().includes(q))
   );
   const body = document.getElementById("partyBody");
-  if (!list.length) return emptyMsg(body, partiesCache.length ? "Koi party match nahi hui." : "Abhi koi party nahi hai.");
+  if (!list.length) return emptyMsg(body, partiesCache.length ? "No matching party found." : "No parties available.");
   body.innerHTML = "";
   list.forEach((p) =>
     addRow(body, [p.type === "supplier" ? "Supplier" : "Customer", p.name, p.mobile, p.gstin],
@@ -87,10 +87,10 @@ function editParty(p) {
 }
 
 async function deleteParty(p) {
-  if (!confirm(p.name + " ko delete karna hai?")) return;
+  if (!confirm("Are you sure you want to delete " + p.name + "?")) return;
   const { error } = await partiesApi.remove(p.id);
   if (error) return toast("Delete error: " + error.message, true);
-  toast("Party delete ho gayi");
+  toast("Party deleted successfully.");
   loadParties();
 }
 
@@ -130,7 +130,7 @@ function renderItems() {
     !q || [i.name, i.hsn, i.unit].some((v) => (v || "").toLowerCase().includes(q))
   );
   const body = document.getElementById("itemBody");
-  if (!list.length) return emptyMsg(body, itemsCache.length ? "Koi item match nahi hua." : "Abhi koi item nahi hai.");
+  if (!list.length) return emptyMsg(body, itemsCache.length ? "No matching item found." : "No items available.");
   body.innerHTML = "";
   list.forEach((i) =>
     addRow(body, [i.name, i.hsn, i.unit, "₹" + Number(i.rate || 0).toFixed(2)],
@@ -158,10 +158,10 @@ function editItem(i) {
 }
 
 async function deleteItem(i) {
-  if (!confirm(i.name + " Are you sure you want to delete")) return;
+  if (!confirm("Are you sure you want to delete " + i.name + "?")) return;
   const { error } = await itemsApi.remove(i.id);
   if (error) return toast("Delete error: " + error.message, true);
-  toast("Item delete ho gaya");
+  toast("Item deleted successfully.");
   loadItems();
 }
 

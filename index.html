@@ -85,6 +85,10 @@
         <button class="navbtn" data-view="docs">Documents</button>
         <button class="navbtn" data-view="form" id="newDocBtn">+ New</button>
       </nav>
+      <button type="button" id="profileChip" class="profilechip" data-view="profile">
+  <span class="avatar" id="chipAvatar">U</span>
+  <span class="pinfo"><b id="chipName">Profile</b><small id="chipEmail"></small></span>
+</button>
       <button type="button" id="themeBtn" class="small themebtn" title="Dark / Light">🌙 Dark mode</button>
       <button id="logoutBtn" class="small">Logout</button>
     </header>
@@ -231,10 +235,10 @@
   <div class="card full">
     <h2>Saved Documents</h2>
     <div class="grid">
-      <label>Search<input id="fSearch" placeholder="Doc no or party name" /></label>
+      <label>Search<input id="fSearch" placeholder="" /></label>
       <label>Type
         <select id="fType">
-          <option value="">Sab</option>
+          <option value="">All</option>
           <option value="order">Order Form</option>
           <option value="work_order">Work Order</option>
           <option value="purchase_order">Purchase Order</option>
@@ -263,7 +267,6 @@
   </div>
 </section>
 
-<!-- ROLLER CATEGORY -->
 <!-- ROLLER CATEGORY -->
 <section id="view-categories" class="view hidden">
   <div class="card full">
@@ -515,6 +518,42 @@
   </div>
 </section>
 
+<!-- PROFILE -->
+<section id="view-profile" class="view hidden">
+  <div class="card full">
+    <h2>My Profile</h2>
+    <div class="profilehead">
+      <div class="avatar big" id="profAvatar">U</div>
+      <div>
+        <input type="file" id="avatarInput" accept="image/*" hidden />
+        <button type="button" id="avatarPick" class="small">Change Photo</button>
+        <button type="button" id="avatarRemove" class="small gray">Remove Photo</button>
+        <p class="muted" id="profEmailLine"></p>
+      </div>
+    </div>
+    <form id="profileForm">
+      <div class="grid">
+        <label>Full Name<input id="prName" /></label>
+        <label>Phone<input id="prPhone" maxlength="10" inputmode="numeric" /></label>
+        <label>Email (not able to change)<input id="prEmail" readonly /></label>
+        <label>Designation<input id="prRole" placeholder="Owner, Manager..." /></label>
+      </div>
+      <button type="submit" id="profileSaveBtn" class="small">Save Profile</button>
+    </form>
+  </div>
+
+  <div class="card full">
+    <h2>Change Password</h2>
+    <form id="passForm">
+      <div class="grid">
+        <label>New Password<input type="password" id="prPass1" minlength="8" autocomplete="new-password" /></label>
+        <label>Confirm Password<input type="password" id="prPass2" minlength="8" autocomplete="new-password" /></label>
+      </div>
+      <button type="submit" id="passSaveBtn" class="small">Update Password</button>
+    </form>
+  </div>
+</section>
+
       <!-- SETTINGS -->
       <section id="view-settings" class="view hidden">
         <form id="settingsForm">
@@ -656,6 +695,7 @@
     <button type="button" data-view="machines">Machines</button>
     <button type="button" data-view="brands">Brands</button>
     <button type="button" data-view="categories">Roller Category</button>
+    <button type="button" data-view="profile">Profile</button>
     <button type="button" data-view="settings">Settings</button>
     <button type="button" id="moreTheme">Dark / Light mode</button>
     <button type="button" id="moreLogout" class="danger">Logout</button>
@@ -680,6 +720,7 @@
 <script src="js/rollerpicker.js"></script>
 <script src="js/pdf.js"></script>
 <script src="js/dashboard.js"></script>
+<script src="js/profile.js"></script>
 <script src="js/app.js"></script>
 <script>
   if ("serviceWorker" in navigator) {

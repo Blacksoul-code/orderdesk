@@ -93,7 +93,7 @@ $p("pmSave").addEventListener("click", () => {
   recalc();
   closePicker();
     const totalQ = picked.reduce((s, x) => s + x.qty, 0);
-  toast(picked.length + " roller add ho gaye ✅ | Total Qty: " + totalQ);
+  toast(picked.length + " roller added successfully | Total Qty: " + totalQ);
 });
 
 $p("pmClose").addEventListener("click", closePicker);

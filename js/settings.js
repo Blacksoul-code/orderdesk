@@ -82,7 +82,7 @@ function renderPreview() {
 // Settings load (login ke baad)
 async function loadSettings() {
   const { data, error } = await settingsApi.get();
-  if (error) return toast("Settings load nahi hui: " + error.message, true);
+  if (error) return toast("Failed to load settings: " + error.message, true);
   settingsData = data;
   fillSettings();
   await refreshImages();

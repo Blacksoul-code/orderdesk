@@ -10,7 +10,7 @@ async function loadBrands() {
   if (error) return toast("Brands load error: " + error.message, true);
   brandsCache = data;
   const body = $m("brandBody");
-  if (!data.length) emptyMsg(body, "Abhi koi brand nahi hai.");
+  if (!data.length) emptyMsg(body, "No brands available.");
   else {
     body.innerHTML = "";
     data.forEach((b) => addRow(body, [b.name], () => editBrand(b), () => deleteBrand(b)));
@@ -23,7 +23,7 @@ function renderBrands() {
   const q = $m("bSearch").value.trim().toLowerCase();
   const list = brandsCache.filter((b) => !q || (b.name || "").toLowerCase().includes(q));
   const body = $m("brandBody");
-  if (!list.length) return emptyMsg(body, brandsCache.length ? "Koi brand match nahi hua." : "Abhi koi brand nahi hai.");
+  if (!list.length) return emptyMsg(body, brandsCache.length ? "No matching brand found." : "No brands available.");
   body.innerHTML = "";
   list.forEach((b) => addRow(body, [b.name], () => editBrand(b), () => deleteBrand(b)));
 }
@@ -60,10 +60,10 @@ function editBrand(b) {
 }
 
 async function deleteBrand(b) {
-  if (!confirm(b.name + " Are you sure you want to delete\n(The machines under this brand will be retained, but their brand association will be removed.)")) return;
+  if (!confirm("Are you sure you want to delete " + b.name + "?\n(The machines under this brand will be retained, but their brand association will be removed.)")) return;
   const { error } = await brandsApi.remove(b.id);
   if (error) return toast("Delete error: " + error.message, true);
-  toast("Brand delete ho gaya");
+  toast("Brand deleted successfully.");
   await loadBrands();
   loadMachines();
 }
@@ -152,7 +152,7 @@ function editMachine(m) {
 }
 
 async function deleteMachine(m) {
-  if (!confirm(m.name + " Are you sure you want to delete")) return;
+  if (!confirm("Are you sure you want to delete " + m.name + "?")) return;
   const { error } = await machinesApi.remove(m.id);
   if (error) return toast("Delete error: " + error.message, true);
   toast("Machine deleted successfully.");

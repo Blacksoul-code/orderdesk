@@ -34,7 +34,7 @@ function renderCategories() {
   const q = $c("cSearch").value.trim().toLowerCase();
   const list = catsCache.filter((c) => !q || (c.name || "").toLowerCase().includes(q));
   const body = $c("catBody");
-  if (!list.length) return emptyMsg(body, catsCache.length ? "Koi category match nahi hui." : "Abhi koi category nahi hai.");
+  if (!list.length) return emptyMsg(body, catsCache.length ? "No matching category found." : "No categories available.");
   body.innerHTML = "";
   list.forEach((c) => addRow(body, [c.name], () => editCategory(c), () => deleteCategory(c)));
 }

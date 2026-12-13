@@ -4,6 +4,11 @@ const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 // ---------- AUTH ----------
 const authApi = {
   login: (email, password) => sb.auth.signInWithPassword({ email, password }),
+  signup: (email, password) =>
+    sb.auth.signUp({ email, password, options: { emailRedirectTo: location.origin } }),
+  google: () =>
+    sb.auth.signInWithOAuth({ provider: "google", options: { redirectTo: location.origin } }),
+  reset: (email) => sb.auth.resetPasswordForEmail(email, { redirectTo: location.origin }),
   logout: () => sb.auth.signOut(),
   getSession: async () => (await sb.auth.getSession()).data.session,
 };

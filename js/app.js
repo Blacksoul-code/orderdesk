@@ -68,10 +68,12 @@ $("machineMenuBtn").addEventListener("click", () => $("machineDropdown").classLi
 
 // Login ya app screen dikhao
 let loadedFor = null;
-function showScreen(session) {
+function showScreen(session, force = false) {
+  const askPass = !force && needsPassword(session);
   $("loginScreen").classList.toggle("hidden", !!session);
-  $("appScreen").classList.toggle("hidden", !session);
-  if (session && loadedFor !== session.user.id) {
+  $("setPassScreen").classList.toggle("hidden", !askPass);
+  $("appScreen").classList.toggle("hidden", !session || askPass);
+  if (session && !askPass && loadedFor !== session.user.id) {
     loadedFor = session.user.id;
     loadSettings();
     loadMasters();
@@ -84,15 +86,94 @@ function showScreen(session) {
   if (!session) loadedFor = null;
 }
 
-// Login
+// ---------- Login / Signup / Google / Password set ----------
+let signupMode = false;
+
+function setMode(signup) {
+  signupMode = signup;
+  $("tabLogin").classList.toggle("on", !signup);
+  $("tabSignup").classList.toggle("on", signup);
+  $("password2").classList.toggle("hidden", !signup);
+  $("password2").required = signup;
+  $("loginBtn").textContent = signup ? "Create account" : "Login";
+  $("password").autocomplete = signup ? "new-password" : "current-password";
+  $("loginMsg").textContent = "";
+  $("loginMsg").className = "error";
+}
+$("tabLogin").addEventListener("click", () => setMode(false));
+$("tabSignup").addEventListener("click", () => setMode(true));
+
 $("loginForm").addEventListener("submit", async (e) => {
   e.preventDefault();
-  $("loginMsg").textContent = "";
+  const msg = $("loginMsg");
+  msg.textContent = "";
+  msg.className = "error";
+  const email = $("email").value.trim();
+  const pass = $("password").value;
+
+  if (signupMode) {
+    if (pass.length < 8) return (msg.textContent = "Password kam se kam 8 character ka ho");
+    if (pass !== $("password2").value) return (msg.textContent = "Dono password same nahi hain");
+  }
   $("loginBtn").disabled = true;
-  const { error } = await authApi.login($("email").value.trim(), $("password").value);
+  const { data, error } = signupMode ? await authApi.signup(email, pass) : await authApi.login(email, pass);
   $("loginBtn").disabled = false;
+
+  if (error) return (msg.textContent = error.message);
+  if (signupMode && !data.session) {
+    // Email confirm on ho to
+    msg.className = "ok";
+    msg.textContent = "Account ban gaya. Email me confirm link aaya hai, use dabao phir login karo.";
+  }
+});
+
+// Google
+$("googleBtn").addEventListener("click", async () => {
+  const { error } = await authApi.google();
   if (error) $("loginMsg").textContent = error.message;
 });
+
+// Forgot password
+$("forgotLink").addEventListener("click", async (e) => {
+  e.preventDefault();
+  const email = $("email").value.trim();
+  if (!email) return ($("loginMsg").textContent = "Pehle email likho, phir 'Password bhool gaye' dabao");
+  const { error } = await authApi.reset(email);
+  $("loginMsg").className = error ? "error" : "ok";
+  $("loginMsg").textContent = error ? error.message : "Password reset ka link email par bhej diya";
+});
+
+// Google user: password set screen
+function needsPassword(session) {
+  if (!session) return false;
+  const u = session.user;
+  const viaGoogle = (u.app_metadata.providers || []).includes("google");
+  const hasEmailId = (u.identities || []).some((i) => i.provider === "email");
+  return viaGoogle && !hasEmailId && !u.user_metadata.pass_skipped;
+}
+
+$("setPassForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const a = $("spPass1").value, b = $("spPass2").value;
+  if (a.length < 8) return ($("spMsg").textContent = "Password kam se kam 8 character ka ho");
+  if (a !== b) return ($("spMsg").textContent = "Dono password same nahi hain");
+  $("spBtn").disabled = true;
+  const { error } = await sb.auth.updateUser({ password: a });
+  $("spBtn").disabled = false;
+  if (error) return ($("spMsg").textContent = error.message);
+  toast("Password set ho gaya ✅");
+  $("setPassScreen").classList.add("hidden");
+  const s = await authApi.getSession();
+  showScreen(s, true);
+});
+
+$("spSkip").addEventListener("click", async () => {
+  await sb.auth.updateUser({ data: { pass_skipped: true } });
+  $("setPassScreen").classList.add("hidden");
+  const s = await authApi.getSession();
+  showScreen(s, true);
+});
+
 
 $("logoutBtn").addEventListener("click", () => authApi.logout());
 sb.auth.onAuthStateChange((_e, session) => showScreen(session));

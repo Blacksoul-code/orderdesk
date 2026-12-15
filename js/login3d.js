@@ -12,8 +12,8 @@
   const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
   camera.position.set(0, 0.6, 9);
 
-  scene.add(new THREE.AmbientLight(0xffffff, 0.7));
-  const key = new THREE.DirectionalLight(0xffffff, 1.2); key.position.set(4, 6, 5); scene.add(key);
+  scene.add(new THREE.AmbientLight(0xffffff, 1.1));
+  const key = new THREE.DirectionalLight(0xffffff, 1.8); key.position.set(4, 6, 5); scene.add(key);
   const rim = new THREE.PointLight(0xff7a00, 1.4, 30); rim.position.set(-5, -2, 4); scene.add(rim);
 
   // Roller: shaft + rubber body
@@ -21,7 +21,7 @@
   const seg = mobile ? 32 : 64;
   const body = new THREE.Mesh(
     new THREE.CylinderGeometry(1.1, 1.1, 4.2, seg),
-    new THREE.MeshStandardMaterial({ color: 0x1c2a4a, roughness: 0.45, metalness: 0.25 })
+    new THREE.MeshStandardMaterial({ color: 0x3b5bdb, roughness: 0.3, metalness: 0.55 })
   );
   const shaft = new THREE.Mesh(
     new THREE.CylinderGeometry(0.32, 0.32, 6, 32),
@@ -44,7 +44,7 @@
       new THREE.TorusGeometry(0.4 + Math.random() * 0.5, 0.09, 16, 48),
       new THREE.MeshStandardMaterial({ color: i % 2 ? 0x3b5bdb : 0xff7a00, roughness: 0.35, metalness: 0.6 })
     );
-    r.position.set((Math.random() - 0.5) * 14, (Math.random() - 0.5) * 7, -2 - Math.random() * 4);
+r.position.set((Math.random() - 0.5) * 18, (Math.random() - 0.5) * 8, -3 - Math.random() * 3);
     r.userData = { s: 0.2 + Math.random() * 0.5, f: Math.random() * 6 };
     scene.add(r); rings.push(r);
   }
@@ -53,9 +53,9 @@
     const w = canvas.clientWidth, h = canvas.clientHeight;
     renderer.setSize(w, h, false);
     camera.aspect = w / h; camera.updateProjectionMatrix();
-    roller.position.x = w < 800 ? 0 : 3.4;
-    roller.position.y = w < 800 ? 3.2 : 0;
-    roller.scale.setScalar(w < 800 ? 0.6 : 1);
+    roller.position.x = w < 800 ? 0 : 5.2;
+    roller.position.y = w < 800 ? 3.6 : 0.2;
+    roller.scale.setScalar(w < 800 ? 0.55 : 0.95);
   }
   addEventListener("resize", resize); resize();
 

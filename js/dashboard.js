@@ -1,5 +1,6 @@
 // Dashboard: counts, pending amount, recent documents
 async function loadDashboard() {
+    if (typeof loadHero === "function") loadHero();
   const { data, error } = await documentsApi.list();
   if (error) return toast("Dashboard load error: " + error.message, true);
 

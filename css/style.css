@@ -735,3 +735,24 @@ td button:hover, td button:active { transform: none; box-shadow: none; }
 .rvinfo small { display: block; color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: .06em; }
 .rvinfo b { font-size: 14.5px; }
 .viewbtn { width: auto !important; min-width: 34px; border-radius: 8px !important; font-size: 11px; font-weight: 700; margin-left: 4px; }
+
+/* ===== Phase 4: dashboard hero ===== */
+.hero3d { display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; gap: 10px; padding: 0 !important;
+  overflow: hidden; position: relative;
+  background: radial-gradient(700px 300px at 85% 50%, rgba(59,91,219,.22), transparent 65%),
+              radial-gradient(500px 260px at 0% 0%, rgba(255,122,0,.12), transparent 60%), var(--surface); }
+.herotext { padding: 28px 30px; }
+.herotext small { color: var(--primary); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; font-size: 12px; }
+.herotext h2 { font-size: 28px; margin: 6px 0 6px; letter-spacing: -.02em; }
+.herostats { display: flex; gap: 12px; margin-top: 18px; flex-wrap: wrap; }
+.herostats div { background: color-mix(in srgb, var(--surface) 70%, transparent); border: 1px solid var(--line);
+  border-radius: 12px; padding: 10px 16px; min-width: 96px; backdrop-filter: blur(6px); }
+.herostats b { display: block; font-size: 24px; font-weight: 800; }
+.herostats span { color: var(--muted); font-size: 12px; }
+#hero3d { width: 100%; height: 230px; display: block; }
+@media (max-width: 700px) {
+  .hero3d { grid-template-columns: 1fr; }
+  #hero3d { height: 170px; }
+  .herotext { padding: 20px; }
+  .herotext h2 { font-size: 22px; }
+}

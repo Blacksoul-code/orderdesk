@@ -32,6 +32,7 @@ async function loadProfile() {
   $pf("chipEmail").textContent = profileUser.email;
   paintAvatar($pf("chipAvatar"), url, ini);
   paintAvatar($pf("profAvatar"), url, ini);
+    if (typeof loadHero === "function") loadHero();
 }
 
 // Profile save

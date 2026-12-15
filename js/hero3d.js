@@ -9,7 +9,7 @@
   renderer.setPixelRatio(Math.min(devicePixelRatio, mobile ? 1.25 : 2));
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 100);
-  camera.position.set(0, 1.2, 11);
+  camera.position.set(0, 1, 8.5);
   scene.add(new THREE.AmbientLight(0xffffff, 1.1));
   const k = new THREE.DirectionalLight(0xffffff, 1.7); k.position.set(4, 6, 6); scene.add(k);
   const o = new THREE.PointLight(0xff7a00, 1.3, 40); o.position.set(-6, -2, 5); scene.add(o);
@@ -70,7 +70,7 @@ async function loadHero() {
   const name = (typeof profileUser !== "undefined" && profileUser && profileUser.user_metadata.full_name) || "";
   document.getElementById("heroTitle").textContent = name ? name : "Your workspace";
 
-  const wo = await sb.from("documents").select("id", { count: "exact", head: true }).eq("doc_type", "work_order");
+  const wo = await sb.from("documents").select("id", { count: "exact", head: true });
   const ro = await sb.from("rollers").select("id", { count: "exact", head: true });
   const ma = await sb.from("machines").select("id", { count: "exact", head: true });
   document.getElementById("hWO").textContent = wo.count ?? 0;

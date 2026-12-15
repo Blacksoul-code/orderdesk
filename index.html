@@ -700,6 +700,21 @@
   </div>
 </div>
 
+<div id="rollerViewModal" class="modal hidden">
+  <div class="modalbox rvbox">
+    <h2 id="rvTitle">Roller 3D</h2>
+    <div class="rvwrap">
+      <canvas id="rv3d"></canvas>
+      <div class="rvhint">Ghumao: drag &nbsp;|&nbsp; Zoom: scroll / pinch</div>
+    </div>
+    <div class="rvinfo" id="rvInfo"></div>
+    <div class="formbtns">
+      <button type="button" id="rvReset" class="gray">Reset view</button>
+      <button type="button" id="rvClose" class="btn-close">✖ Close</button>
+    </div>
+  </div>
+</div>
+
 <div id="viewModal" class="modal hidden">
   <div class="modalbox viewbox">
     <iframe id="viewFrame" title="Document preview"></iframe>
@@ -756,6 +771,7 @@
 <script src="js/profile.js"></script>
 <script src="js/tilt.js"></script>
 <script src="js/login3d.js"></script>
+<script src="js/roller3d.js"></script>
 <script src="js/app.js"></script>
 <script>
   if ("serviceWorker" in navigator) {

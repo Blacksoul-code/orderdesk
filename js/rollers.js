@@ -37,6 +37,10 @@ async function loadRollers() {
     eb.innerHTML = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>';
     eb.onclick = () => editRoller(r);
     first.appendChild(eb);
+        const vb = document.createElement("button");
+    vb.type = "button"; vb.className = "editbtn viewbtn"; vb.title = "3D view"; vb.textContent = "3D";
+    vb.onclick = () => openRoller3D(r);
+    first.appendChild(vb);
     tr.appendChild(first);
     [r.roller_no, r.category, r.roller_type, r.qty, r.color,
      r.shell_dia, r.finish_dia, r.face_length, r.spindle_length, r.hardness].forEach((v) => {

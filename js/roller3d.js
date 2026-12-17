@@ -11,31 +11,7 @@
     scene = new THREE.Scene();
     camera = new THREE.PerspectiveCamera(40, 1, 0.1, 500);
     scene.add(new THREE.AmbientLight(0xffffff, 1.0));
-        // Floor (halka gol platform + grid)
-    const floor = new THREE.Mesh(
-      new THREE.CircleGeometry(9, 64),
-      new THREE.MeshStandardMaterial({ color: 0x0f1a33, roughness: 0.6, metalness: 0.3, transparent: true, opacity: 0.85 })
-    );
-    floor.rotation.x = -Math.PI / 2;
-    floor.position.y = -3.2;
-    scene.add(floor);
-    const grid = new THREE.GridHelper(18, 18, 0x3b5bdb, 0x22305a);
-    grid.position.y = -3.19;
-    grid.material.transparent = true; grid.material.opacity = 0.35;
-    scene.add(grid);
-    // Roller ke neeche soft shadow blob
-    const sh = document.createElement("canvas"); sh.width = sh.height = 128;
-    const sx = sh.getContext("2d");
-    const gr = sx.createRadialGradient(64, 64, 4, 64, 64, 62);
-    gr.addColorStop(0, "rgba(0,0,0,.65)"); gr.addColorStop(1, "rgba(0,0,0,0)");
-    sx.fillStyle = gr; sx.fillRect(0, 0, 128, 128);
-    const shadow = new THREE.Mesh(
-      new THREE.PlaneGeometry(14, 4),
-      new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(sh), transparent: true, depthWrite: false })
-    );
-    shadow.rotation.x = -Math.PI / 2;
-    shadow.position.y = -3.17;
-    scene.add(shadow);
+
     const k = new THREE.DirectionalLight(0xffffff, 1.6); k.position.set(5, 8, 6); scene.add(k);
     const r = new THREE.PointLight(0xff7a00, 1.2, 80); r.position.set(-8, -3, 6); scene.add(r);
 
@@ -91,21 +67,6 @@
       new THREE.MeshStandardMaterial({ color: 0xe5e9f2, roughness: 0.2, metalness: 0.95 })
     );
         group.add(rubber, shaft);
-
-
-        // Dimension labels (sprite)
-    function label(text, x, y, z) {
-      const c = document.createElement("canvas"); c.width = 256; c.height = 64;
-      const t = c.getContext("2d");
-      t.fillStyle = "rgba(15,26,51,.85)"; t.roundRect(0, 0, 256, 64, 14); t.fill();
-      t.fillStyle = "#fff"; t.font = "bold 26px Arial"; t.textAlign = "center"; t.textBaseline = "middle";
-      t.fillText(text, 128, 34);
-      const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), depthTest: false }));
-      sp.scale.set(2.6, 0.65, 1); sp.position.set(x, y, z);
-      group.add(sp);
-    }
-    label("Face " + face + " mm", 0, 0, fin * s / 2 + 0.9);
-    label("Dia " + fin + " mm", fin * s / 2 + 1.6, face * s / 2 + 0.3, 0);
 
     group.rotation.z = Math.PI / 2;           // aadi (horizontal) rakho
     group.rotation.x = 0.35;

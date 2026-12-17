@@ -105,17 +105,6 @@
     );
         group.add(rubber, shaft);
 
-            // Spindle ke dono end par chhota chamfer cone
-    const tipMat = shaft.material;
-    [1, -1].forEach((d) => {
-      const tip = new THREE.Mesh(
-        new THREE.CylinderGeometry(d > 0 ? shaftDia * 0.38 : shaftDia * 0.5, d > 0 ? shaftDia * 0.5 : shaftDia * 0.38, 0.16, 32),
-        tipMat
-      );
-      tip.position.y = d * (spin * s / 2 + 0.08);
-      group.add(tip);
-    });
-
     group.rotation.z = Math.PI / 2;           // aadi (horizontal) rakho
     group.rotation.x = 0.35;
     scene.add(group);

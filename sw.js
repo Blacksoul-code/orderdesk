@@ -1,5 +1,5 @@
 // App shell cache (data hamesha online se aata hai)
-const CACHE = "orderdesk-v25";
+const CACHE = "orderdesk-v26";
 const SHELL = ["/", "/index.html", "/css/style.css", "/icons/icon-192.png", "/icons/icon-512.png"];
 
 self.addEventListener("install", (e) => {

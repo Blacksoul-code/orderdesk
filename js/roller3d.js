@@ -92,36 +92,6 @@
     );
         group.add(rubber, shaft);
 
-    // Grooves: rubber par patle ring (equal gap)
-    const gN = 24;
-    const grooveMat = new THREE.MeshStandardMaterial({ color: 0x000000, roughness: 0.9, transparent: true, opacity: 0.28 });
-    for (let i = 1; i < gN; i++) {
-      const gr = new THREE.Mesh(
-        new THREE.CylinderGeometry(fin * s / 2 + 0.004, fin * s / 2 + 0.004, 0.03, seg, 1, true),
-        grooveMat
-      );
-      gr.position.y = -face * s / 2 + (face * s) * (i / gN);
-      group.add(gr);
-    }
-
-    // Bearing: spindle ke dono end par steel ring
-    const bearMat = new THREE.MeshStandardMaterial({ color: 0xc9d1e0, roughness: 0.2, metalness: 0.95 });
-    const bR = Math.max(shaftDia * 0.95, 0.3);
-    [1, -1].forEach((d) => {
-      const outer = new THREE.Mesh(new THREE.CylinderGeometry(bR, bR, 0.28, 40), bearMat);
-      const inner = new THREE.Mesh(new THREE.CylinderGeometry(shaftDia * 0.62, shaftDia * 0.62, 0.3, 32),
-        new THREE.MeshStandardMaterial({ color: 0x1a2236, roughness: 0.5, metalness: 0.6 }));
-      const y = d * (spin * s / 2 - 0.45);
-      outer.position.y = y; inner.position.y = y;
-      group.add(outer, inner);
-    });
-    // end-cap ring: core dikhe
-    const capGeo = new THREE.CylinderGeometry(shell * s / 2, shell * s / 2, 0.04, seg);
-    [1, -1].forEach((d) => {
-      const cap = new THREE.Mesh(capGeo, core.material);
-      cap.position.y = d * (face * s / 2 + 0.02);
-      group.add(cap);
-    });
 
         // Dimension labels (sprite)
     function label(text, x, y, z) {

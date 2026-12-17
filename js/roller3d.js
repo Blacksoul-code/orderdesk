@@ -6,14 +6,34 @@
 
   function init() {
     if (renderer) return;
-    renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+     renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
     renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+    renderer.outputEncoding = THREE.sRGBEncoding;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.15;
     scene = new THREE.Scene();
     camera = new THREE.PerspectiveCamera(40, 1, 0.1, 500);
-    scene.add(new THREE.AmbientLight(0xffffff, 1.0));
 
-    const k = new THREE.DirectionalLight(0xffffff, 1.6); k.position.set(5, 8, 6); scene.add(k);
-    const r = new THREE.PointLight(0xff7a00, 1.2, 80); r.position.set(-8, -3, 6); scene.add(r);
+    // Studio reflection map (code se banaya gaya gradient environment)
+    const ec = document.createElement("canvas"); ec.width = 512; ec.height = 256;
+    const ex = ec.getContext("2d");
+    const eg = ex.createLinearGradient(0, 0, 0, 256);
+    eg.addColorStop(0, "#dfe7ff"); eg.addColorStop(0.45, "#8fa3d6");
+    eg.addColorStop(0.5, "#2a3558"); eg.addColorStop(1, "#0b1224");
+    ex.fillStyle = eg; ex.fillRect(0, 0, 512, 256);
+    // softbox patches (reflection me chamak ke liye)
+    ex.fillStyle = "rgba(255,255,255,.95)"; ex.fillRect(60, 40, 120, 50); ex.fillRect(340, 30, 110, 60);
+    ex.fillStyle = "rgba(255,170,90,.7)"; ex.fillRect(220, 150, 70, 30);
+    const envTex = new THREE.CanvasTexture(ec);
+    envTex.mapping = THREE.EquirectangularReflectionMapping;
+    envTex.encoding = THREE.sRGBEncoding;
+    const pm = new THREE.PMREMGenerator(renderer);
+    scene.environment = pm.fromEquirectangular(envTex).texture;
+    pm.dispose();
+
+    scene.add(new THREE.HemisphereLight(0xdbe4ff, 0x1a2236, 0.55));
+    const k = new THREE.DirectionalLight(0xffffff, 1.5); k.position.set(5, 8, 6); scene.add(k);
+    const rim = new THREE.DirectionalLight(0xff9a40, 0.9); rim.position.set(-7, 2, -5); scene.add(rim);
 
     canvas.addEventListener("pointerdown", (e) => { drag = true; auto = false; px = e.clientX; py = e.clientY; canvas.setPointerCapture(e.pointerId); });
     canvas.addEventListener("pointerup", () => (drag = false));
@@ -34,6 +54,20 @@
     }, { passive: true });
     canvas.addEventListener("touchend", () => (pd = 0));
   }
+  // Rubber ke liye halka noise bump texture
+  function rubberBump() {
+    const c = document.createElement("canvas"); c.width = c.height = 256;
+    const x = c.getContext("2d");
+    const d = x.createImageData(256, 256);
+    for (let i = 0; i < d.data.length; i += 4) {
+      const v = 120 + Math.random() * 40;
+      d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 255;
+    }
+    x.putImageData(d, 0, 0);
+    const t = new THREE.CanvasTexture(c);
+    t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(6, 3);
+    return t;
+  }
 
   function build(r) {
     if (group) { scene.remove(group); group.traverse((o) => { o.geometry && o.geometry.dispose(); }); }
@@ -53,20 +87,34 @@
     const seg = 64;
     const rubber = new THREE.Mesh(
       new THREE.CylinderGeometry(fin * s / 2, fin * s / 2, face * s, seg),
-      new THREE.MeshStandardMaterial({ color, roughness: 0.55, metalness: 0.05 })
+      new THREE.MeshPhysicalMaterial({
+        color, roughness: 0.62, metalness: 0.0, bumpMap: rubberBump(), bumpScale: 0.6,
+        clearcoat: 0.25, clearcoatRoughness: 0.55, envMapIntensity: 0.9,
+      })
     );
     const core = new THREE.Mesh(
       new THREE.CylinderGeometry(shell * s / 2, shell * s / 2, face * s + 0.01, seg),
-      new THREE.MeshStandardMaterial({ color: 0xb8c0cf, roughness: 0.3, metalness: 0.85 })
+      new THREE.MeshStandardMaterial({ color: 0xc4ccda, roughness: 0.22, metalness: 1.0, envMapIntensity: 1.3 })
     );
     // Rubber ke end par core ka ring dikhane ke liye thoda lamba core
     core.scale.y = 1.0;
     const shaftDia = Math.max(shell * s * 0.45, 0.18);
     const shaft = new THREE.Mesh(
       new THREE.CylinderGeometry(shaftDia / 2, shaftDia / 2, spin * s, 32),
-      new THREE.MeshStandardMaterial({ color: 0xe5e9f2, roughness: 0.2, metalness: 0.95 })
+      new THREE.MeshStandardMaterial({ color: 0xd9dfeb, roughness: 0.18, metalness: 1.0, envMapIntensity: 1.5 })
     );
         group.add(rubber, shaft);
+
+            // Spindle ke dono end par chhota chamfer cone
+    const tipMat = shaft.material;
+    [1, -1].forEach((d) => {
+      const tip = new THREE.Mesh(
+        new THREE.CylinderGeometry(d > 0 ? shaftDia * 0.38 : shaftDia * 0.5, d > 0 ? shaftDia * 0.5 : shaftDia * 0.38, 0.16, 32),
+        tipMat
+      );
+      tip.position.y = d * (spin * s / 2 + 0.08);
+      group.add(tip);
+    });
 
     group.rotation.z = Math.PI / 2;           // aadi (horizontal) rakho
     group.rotation.x = 0.35;

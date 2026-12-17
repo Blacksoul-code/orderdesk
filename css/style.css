@@ -725,8 +725,7 @@ td button:hover, td button:active { transform: none; box-shadow: none; }
 /* ===== Phase 3: roller viewer ===== */
 .rvbox { max-width: 900px; }
 .rvwrap { position: relative; height: min(60vh, 460px); border-radius: 14px; overflow: hidden;
-  background: radial-gradient(600px 300px at 50% 0%, rgba(59,91,219,.25), transparent 70%),
-              linear-gradient(180deg, #0b1224, #131d36); border: 1px solid var(--line); }
+ background: radial-gradient(700px 360px at 50% 30%, #2a3c6e 0%, #121a30 60%, #0a0f1d 100%); }
 #rv3d { width: 100%; height: 100%; display: block; cursor: grab; touch-action: none; }
 #rv3d:active { cursor: grabbing; }
 .rvhint { position: absolute; left: 0; right: 0; bottom: 10px; text-align: center; color: #94a3bb; font-size: 12px; pointer-events: none; }

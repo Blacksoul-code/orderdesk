@@ -1,128 +1,127 @@
-// 3D Roller viewer (Three.js)
+// Realistic 3D Roller viewer
 (function () {
   const modal = document.getElementById("rollerViewModal");
   const canvas = document.getElementById("rv3d");
-  let renderer, scene, camera, group, raf, drag = false, px = 0, py = 0, auto = true, dist = 12;
+  let renderer, scene, camera, rig, holder, plane, raf;
+  let drag = false, px = 0, py = 0, vx = 0, vy = 0, auto = true, dist = 13;
+  const HOME = { x: 0.22, y: -0.55 };
 
   function init() {
     if (renderer) return;
-     renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+    renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
     renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-    renderer.outputEncoding = THREE.sRGBEncoding;
-    renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.15;
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     scene = new THREE.Scene();
-    camera = new THREE.PerspectiveCamera(40, 1, 0.1, 500);
+    camera = new THREE.PerspectiveCamera(32, 1, 0.1, 200);
+    setupStudio(renderer, scene, 1.15);
 
-    // Studio reflection map (code se banaya gaya gradient environment)
-    const ec = document.createElement("canvas"); ec.width = 512; ec.height = 256;
-    const ex = ec.getContext("2d");
-    const eg = ex.createLinearGradient(0, 0, 0, 256);
-    eg.addColorStop(0, "#dfe7ff"); eg.addColorStop(0.45, "#8fa3d6");
-    eg.addColorStop(0.5, "#2a3558"); eg.addColorStop(1, "#0b1224");
-    ex.fillStyle = eg; ex.fillRect(0, 0, 512, 256);
-    // softbox patches (reflection me chamak ke liye)
-    ex.fillStyle = "rgba(255,255,255,.95)"; ex.fillRect(60, 40, 120, 50); ex.fillRect(340, 30, 110, 60);
-    ex.fillStyle = "rgba(255,170,90,.7)"; ex.fillRect(220, 150, 70, 30);
-    const envTex = new THREE.CanvasTexture(ec);
-    envTex.mapping = THREE.EquirectangularReflectionMapping;
-    envTex.encoding = THREE.sRGBEncoding;
-    const pm = new THREE.PMREMGenerator(renderer);
-    scene.environment = pm.fromEquirectangular(envTex).texture;
-    pm.dispose();
+    scene.add(new THREE.HemisphereLight(0xdbe4ff, 0x141b30, 0.45));
+    const key = new THREE.DirectionalLight(0xffffff, 2.0);
+    key.position.set(6, 10, 7); key.castShadow = true;
+    key.shadow.mapSize.set(2048, 2048);
+    Object.assign(key.shadow.camera, { left: -12, right: 12, top: 12, bottom: -12, near: 1, far: 40 });
+    key.shadow.radius = 6; key.shadow.bias = -0.0004;
+    scene.add(key);
+    const rim = new THREE.DirectionalLight(0xff9a40, 1.0); rim.position.set(-8, 3, -6); scene.add(rim);
+    const fill = new THREE.DirectionalLight(0x8fb0ff, 0.5); fill.position.set(-6, 2, 6); scene.add(fill);
 
-    scene.add(new THREE.HemisphereLight(0xdbe4ff, 0x1a2236, 0.55));
-    const k = new THREE.DirectionalLight(0xffffff, 1.5); k.position.set(5, 8, 6); scene.add(k);
-    const rim = new THREE.DirectionalLight(0xff9a40, 0.9); rim.position.set(-7, 2, -5); scene.add(rim);
+    // Sirf shadow catch karne wala plane
+    plane = new THREE.Mesh(new THREE.PlaneGeometry(60, 60), new THREE.ShadowMaterial({ opacity: 0.38 }));
+    plane.rotation.x = -Math.PI / 2; plane.receiveShadow = true;
+    scene.add(plane);
 
-    canvas.addEventListener("pointerdown", (e) => { drag = true; auto = false; px = e.clientX; py = e.clientY; canvas.setPointerCapture(e.pointerId); });
+    rig = new THREE.Group(); scene.add(rig);
+
+    canvas.addEventListener("pointerdown", (e) => { drag = true; auto = false; vx = vy = 0; px = e.clientX; py = e.clientY; canvas.setPointerCapture(e.pointerId); });
     canvas.addEventListener("pointerup", () => (drag = false));
     canvas.addEventListener("pointermove", (e) => {
-      if (!drag || !group) return;
-      group.rotation.y += (e.clientX - px) * 0.01;
-      group.rotation.x += (e.clientY - py) * 0.01;
+      if (!drag) return;
+      vy = (e.clientX - px) * 0.008; vx = (e.clientY - py) * 0.006;
       px = e.clientX; py = e.clientY;
     });
-    canvas.addEventListener("wheel", (e) => { e.preventDefault(); dist = Math.min(40, Math.max(4, dist + e.deltaY * 0.01)); }, { passive: false });
-    // pinch zoom
+    canvas.addEventListener("wheel", (e) => { e.preventDefault(); dist = Math.min(34, Math.max(5, dist + e.deltaY * 0.01)); }, { passive: false });
     let pd = 0;
     canvas.addEventListener("touchmove", (e) => {
       if (e.touches.length !== 2) return;
       const d = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
-      if (pd) dist = Math.min(40, Math.max(4, dist - (d - pd) * 0.03));
+      if (pd) dist = Math.min(34, Math.max(5, dist - (d - pd) * 0.03));
       pd = d;
     }, { passive: true });
     canvas.addEventListener("touchend", () => (pd = 0));
   }
-  // Rubber ke liye halka noise bump texture
-  function rubberBump() {
-    const c = document.createElement("canvas"); c.width = c.height = 256;
-    const x = c.getContext("2d");
-    const d = x.createImageData(256, 256);
-    for (let i = 0; i < d.data.length; i += 4) {
-      const v = 120 + Math.random() * 40;
-      d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 255;
+
+  // Rubber: kinare halke round (lathe profile)
+  function rubberGeo(R, H, e) {
+    const pts = [new THREE.Vector2(0, -H / 2), new THREE.Vector2(R - e, -H / 2)];
+    for (let i = 1; i <= 6; i++) {
+      const a = (i / 6) * Math.PI / 2;
+      pts.push(new THREE.Vector2(R - e + Math.sin(a) * e, -H / 2 + e - Math.cos(a) * e));
     }
-    x.putImageData(d, 0, 0);
-    const t = new THREE.CanvasTexture(c);
-    t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(6, 3);
-    return t;
+    for (let i = 0; i <= 6; i++) {
+      const a = (i / 6) * Math.PI / 2;
+      pts.push(new THREE.Vector2(R - e + Math.cos(a) * e, H / 2 - e + Math.sin(a) * e));
+    }
+    pts.push(new THREE.Vector2(R - e, H / 2), new THREE.Vector2(0, H / 2));
+    return new THREE.LatheGeometry(pts, 128);
+  }
+
+  function clear() {
+    if (!holder) return;
+    rig.remove(holder);
+    holder.traverse((o) => { if (o.geometry) o.geometry.dispose(); if (o.material) o.material.dispose(); });
   }
 
   function build(r) {
-    if (group) { scene.remove(group); group.traverse((o) => { o.geometry && o.geometry.dispose(); }); }
-    group = new THREE.Group();
-
-    // Dimensions (mm). Khali ho to sensible default
+    clear();
     const face = Number(r.face_length) || 700;
     const fin = Number(r.finish_dia) || 60;
     const shell = Number(r.shell_dia) || fin * 0.6;
     const spin = Number(r.spindle_length) || face + 120;
-
-    // Scene me fit karne ke liye scale: sabse lamba hissa = 10 unit
     const s = 10 / Math.max(spin, face);
-    const color = ({ black: 0x1b1b1f, white: 0xf3f4f6, red: 0xdc2626, blue: 0x2563eb, green: 0x16a34a,
-      yellow: 0xfacc15, grey: 0x9ca3af, orange: 0xf97316 })[(r.color || "").toLowerCase()] || 0x3b5bdb;
 
-    const seg = 64;
-    const rubber = new THREE.Mesh(
-      new THREE.CylinderGeometry(fin * s / 2, fin * s / 2, face * s, seg),
-      new THREE.MeshPhysicalMaterial({
-        color, roughness: 0.62, metalness: 0.0, bumpMap: rubberBump(), bumpScale: 0.6,
-        clearcoat: 0.25, clearcoatRoughness: 0.55, envMapIntensity: 0.9,
-      })
-    );
-    const core = new THREE.Mesh(
-      new THREE.CylinderGeometry(shell * s / 2, shell * s / 2, face * s + 0.01, seg),
-      new THREE.MeshStandardMaterial({ color: 0xc4ccda, roughness: 0.22, metalness: 1.0, envMapIntensity: 1.3 })
-    );
-    // Rubber ke end par core ka ring dikhane ke liye thoda lamba core
-    core.scale.y = 1.0;
-    const shaftDia = Math.max(shell * s * 0.45, 0.18);
-    const shaft = new THREE.Mesh(
-      new THREE.CylinderGeometry(shaftDia / 2, shaftDia / 2, spin * s, 32),
-      new THREE.MeshStandardMaterial({ color: 0xd9dfeb, roughness: 0.18, metalness: 1.0, envMapIntensity: 1.5 })
-    );
-        group.add(rubber, shaft);
+    const colors = { black: 0x17181c, white: 0xe9ebef, red: 0xc42626, blue: 0x2450c8, green: 0x1c8a47,
+      yellow: 0xe8b911, grey: 0x8a919e, orange: 0xe8681a };
+    const color = colors[(r.color || "").toLowerCase()] || 0x3b5bdb;
 
-    group.rotation.z = Math.PI / 2;           // aadi (horizontal) rakho
-    group.rotation.x = 0.35;
-    scene.add(group);
-    dist = 13;
-    auto = true;
+    const R = fin * s / 2, H = face * s;
+    const e = Math.min(R * 0.08, 0.12);
+    const shaftR = Math.max(shell * s * 0.45, 0.18) / 2;
+
+    holder = new THREE.Group();
+    const rubber = new THREE.Mesh(rubberGeo(R, H, e), rubberMat(color));
+    const shaft = new THREE.Mesh(new THREE.CylinderGeometry(shaftR, shaftR, spin * s, 48), steelMat());
+    const shMat = steelMat();
+    const shL = Math.max(0.1, Math.min(0.5, (spin * s - H) / 4 + 0.2));
+    [1, -1].forEach((d) => {
+      const sh = new THREE.Mesh(new THREE.CylinderGeometry(shaftR * 1.35, shaftR * 1.35, shL, 48), shMat);
+      sh.position.y = d * (H / 2 + shL / 2);
+      holder.add(sh);
+    });
+    [rubber, shaft].forEach((m) => { m.castShadow = true; m.receiveShadow = true; });
+    holder.add(rubber, shaft);
+    holder.rotation.z = Math.PI / 2;
+    rig.add(holder);
+
+    plane.position.y = -R - 0.35;
+    rig.rotation.set(HOME.x, HOME.y, 0);
+    dist = 13; auto = true; vx = vy = 0;
   }
 
   function resize() {
     const w = canvas.clientWidth, h = canvas.clientHeight;
+    if (!w || !h) return;
     renderer.setSize(w, h, false);
     camera.aspect = w / h; camera.updateProjectionMatrix();
   }
 
   function loop() {
     raf = requestAnimationFrame(loop);
-    if (group && auto) group.rotation.y += 0.008;
-    camera.position.set(0, 2, dist);
-    camera.lookAt(0, 0, 0);
+    if (auto) rig.rotation.y += 0.0045;
+    rig.rotation.y += vy; rig.rotation.x = Math.max(-0.7, Math.min(0.9, rig.rotation.x + vx));
+    if (!drag) { vx *= 0.92; vy *= 0.92; }
+    camera.position.set(0, 2.2, dist);
+    camera.lookAt(0, -0.2, 0);
     renderer.render(scene, camera);
   }
 
@@ -136,19 +135,14 @@
        ["Shell Dia", r.shell_dia + " mm"], ["Finish Dia", r.finish_dia + " mm"],
        ["Face Length", r.face_length + " mm"], ["Spindle Length", r.spindle_length + " mm"]]
       .map(([k, v]) => `<div><small>${k}</small><b>${v ?? "-"}</b></div>`).join("");
-    build(r);
-    resize();
+    build(r); resize();
     if (!raf) loop();
   };
 
-  function close() {
-    modal.classList.add("hidden");
-    if (raf) { cancelAnimationFrame(raf); raf = null; }
-  }
+  function close() { modal.classList.add("hidden"); if (raf) { cancelAnimationFrame(raf); raf = null; } }
   document.getElementById("rvClose").addEventListener("click", close);
   document.getElementById("rvReset").addEventListener("click", () => {
-    if (!group) return;
-    group.rotation.set(0.35, 0, Math.PI / 2); dist = 13; auto = true;
+    if (!rig) return; rig.rotation.set(HOME.x, HOME.y, 0); dist = 13; auto = true; vx = vy = 0;
   });
   addEventListener("resize", () => renderer && !modal.classList.contains("hidden") && resize());
-})();   
+})();

@@ -9,6 +9,7 @@
   renderer.setPixelRatio(Math.min(devicePixelRatio, mobile ? 1.25 : 2));
 
   const scene = new THREE.Scene();
+    setupStudio(renderer, scene, 1.1);
   const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
   camera.position.set(0, 0.6, 9);
 
@@ -21,11 +22,11 @@
   const seg = mobile ? 32 : 64;
   const body = new THREE.Mesh(
     new THREE.CylinderGeometry(1.1, 1.1, 4.2, seg),
-    new THREE.MeshStandardMaterial({ color: 0x3b5bdb, roughness: 0.3, metalness: 0.55 })
+    rubberMat(0x2f4fd0)
   );
   const shaft = new THREE.Mesh(
     new THREE.CylinderGeometry(0.32, 0.32, 6, 32),
-    new THREE.MeshStandardMaterial({ color: 0xcfd6e4, roughness: 0.25, metalness: 0.95 })
+    steelMat()
   );
   const stripe = new THREE.Mesh(
     new THREE.CylinderGeometry(1.12, 1.12, 0.35, seg),

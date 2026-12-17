@@ -755,3 +755,97 @@ td button:hover, td button:active { transform: none; box-shadow: none; }
   .herotext { padding: 20px; }
   .herotext h2 { font-size: 22px; }
 }
+
+/* =====================================================
+   PROFESSIONAL POLISH (final layer)
+   ===================================================== */
+:root {
+  --bg: #f4f6fa;
+  --line: #e4e8f0;
+  --radius: 14px;
+  --shadow-sm: 0 1px 2px rgba(16,24,40,.05), 0 1px 3px rgba(16,24,40,.04);
+  --shadow: 0 4px 12px -2px rgba(16,24,40,.08), 0 2px 4px -2px rgba(16,24,40,.05);
+  --shadow-lg: 0 24px 48px -12px rgba(16,24,40,.30);
+  --btn-shadow: 0 1px 2px rgba(16,24,40,.14), inset 0 1px 0 rgba(255,255,255,.16);
+}
+[data-theme="dark"] {
+  --line: #1f2a44;
+  --shadow-sm: 0 1px 2px rgba(0,0,0,.4);
+  --shadow: 0 6px 16px -4px rgba(0,0,0,.5);
+}
+
+body { font-size: 14px; font-feature-settings: "cv11", "ss01"; letter-spacing: -.006em; }
+h2 { font-size: 16.5px; font-weight: 650; letter-spacing: -.012em; }
+.headrow h2 { font-size: 19px; }
+td, th, .stat b, .herostats b, .rollertotal b { font-variant-numeric: tabular-nums; }
+
+/* ---- Buttons: flat, crisp (chunky 3D hata diya) ---- */
+html button:not(.navbtn):not(.ddtoggle):not(.ddbtn):not(.editbtn):not(.googlebtn):not([class*="ic"]),
+html button:not(.navbtn):not(.ddtoggle):not(.ddbtn):not(.editbtn):not(.googlebtn):not([class*="ic"]):hover,
+html button:not(.navbtn):not(.ddtoggle):not(.ddbtn):not(.editbtn):not(.googlebtn):not([class*="ic"]):active {
+  transform: none; box-shadow: var(--btn-shadow);
+  background-image: linear-gradient(180deg, rgba(255,255,255,.14), rgba(255,255,255,0));
+}
+html button:not(.navbtn):not(.ddtoggle):not(.ddbtn):not(.editbtn):not(.googlebtn):not([class*="ic"]):hover { filter: brightness(1.06); }
+html button:not(.navbtn):not(.ddtoggle):not(.ddbtn):not(.editbtn):not(.googlebtn):not([class*="ic"]):active { filter: brightness(.95); transform: translateY(1px); }
+td button, .formbtns button, .pager button, .moreinner button, .bottomnav button, .authtabs button, #themeBtn, #logoutBtn,
+.profilechip, .drawitem button { background-image: none !important; box-shadow: none !important; }
+button { font-weight: 600; letter-spacing: 0; border-radius: 9px; }
+button.small { padding: 8px 14px; }
+
+/* ---- Cards ---- */
+.card, .card.full { border-radius: var(--radius); border: 1px solid var(--line); box-shadow: var(--shadow-sm); }
+.card.full:hover { box-shadow: var(--shadow-sm); }
+[data-theme="dark"] .card.full, [data-theme="dark"] .stat { box-shadow: var(--shadow-sm); }
+
+/* ---- Page animation: halka ---- */
+.view { animation: viewIn .22s ease both; transform-origin: 50% 0; }
+@keyframes viewIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+/* ---- Inputs ---- */
+input, select, textarea { border-radius: 9px; padding: 9px 12px; font-size: 14.5px; }
+label { font-size: 12px; letter-spacing: .02em; text-transform: none; }
+input:focus, select:focus, textarea:focus { box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 20%, transparent); }
+
+/* ---- Tables ---- */
+th { font-size: 10.5px; letter-spacing: .09em; padding: 11px 12px; }
+td { padding: 11px 12px; }
+tbody tr:nth-child(even) { background: color-mix(in srgb, var(--surface-2) 60%, transparent); }
+tbody tr:hover { background: var(--row-hover); }
+td:first-child { font-weight: 600; }
+
+/* ---- Dashboard stat cards ---- */
+.stat { padding: 20px 22px; border-radius: var(--radius); transition: transform .18s, box-shadow .18s, border-color .18s; }
+.stat:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+.stat b { transform: none; text-shadow: none; font-size: 34px; margin-top: 14px; }
+.stat::after { transform: none; }
+.stat span { font-size: 11px; letter-spacing: .09em; }
+
+/* ---- Hero ---- */
+.hero3d { border-radius: 18px; box-shadow: var(--shadow); }
+.herotext h2 { font-size: 26px; letter-spacing: -.025em; }
+.herostats div { border-radius: 12px; box-shadow: var(--shadow-sm); }
+
+/* ---- Sidebar refinement ---- */
+@media (min-width: 901px) {
+  #appScreen .topbar { background: linear-gradient(180deg, #0b1222 0%, #0f1830 60%, #111c38 100%); }
+  #appScreen .navbtn, #appScreen .ddtoggle { font-size: 13.5px; padding: 10px 14px; border-radius: 9px; }
+  #appScreen .navbtn.active, #appScreen .ddtoggle.active {
+    background: linear-gradient(90deg, rgba(120,150,255,.22), rgba(120,150,255,.04));
+    box-shadow: inset 2px 0 0 #7c9bff;
+  }
+  #appScreen #newDocBtn { border-radius: 10px; box-shadow: 0 8px 18px -8px rgba(59,91,219,.7), inset 0 1px 0 rgba(255,255,255,.2) !important; }
+  #appScreen .container { padding: 34px 44px 70px; }
+}
+
+/* ---- Popups ---- */
+.modalbox, .authcard { border-radius: 18px; }
+.modalbox { animation: pop .2s ease both; }
+.modalbox, #rollerForm:not(.hidden) { animation-name: pop; }
+
+/* ---- Scrollbar patla ---- */
+::-webkit-scrollbar { height: 6px; width: 6px; }
+::-webkit-scrollbar-thumb { border-radius: 6px; }
+
+/* ---- Roller viewer frame ---- */
+.rvwrap { border-radius: 16px; box-shadow: inset 0 0 0 1px rgba(255,255,255,.05), var(--shadow); }

@@ -7,11 +7,11 @@
   const mobile = matchMedia("(max-width: 900px)").matches;
   const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: !mobile });
   renderer.setPixelRatio(Math.min(devicePixelRatio, mobile ? 1.25 : 2));
-    setupStudio(renderer, scene, 1.1);
   const scene = new THREE.Scene();
+  setupStudio(renderer, scene, 1.1);
   const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 100);
   camera.position.set(0, 1, 8.5);
-  scene.add(new THREE.AmbientLight(0xffffff, 1.1));
+    scene.add(new THREE.AmbientLight(0xffffff, 0.35));
   const k = new THREE.DirectionalLight(0xffffff, 1.7); k.position.set(4, 6, 6); scene.add(k);
   const o = new THREE.PointLight(0xff7a00, 1.3, 40); o.position.set(-6, -2, 5); scene.add(o);
 
@@ -24,7 +24,7 @@
       steelMat())
   );
   const band = new THREE.Mesh(new THREE.CylinderGeometry(1.33, 1.33, 0.4, seg),
-    new THREE.MeshStandardMaterial({ color: 0xff7a00, roughness: 0.4, metalness: 0.2 }));
+    rubberMat(0xe8681a));
   band.position.y = 1.4; g.add(band);
   g.rotation.z = Math.PI / 2.4;
   scene.add(g);

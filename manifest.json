@@ -1,6 +1,6 @@
 {
-  "name": "OrderDesk",
-  "short_name": "OrderDesk",
+  "name": "ZeeDesk",
+  "short_name": "ZeeDesk",
   "description": "Create, Manage, Track",
   "start_url": "/",
   "scope": "/",

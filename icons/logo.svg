@@ -28,6 +28,6 @@
   <path fill="url(#o)" d="M6 78Q60 96 140 48Q80 80 6 78Z"/>
 
   <!-- Text -->
-  <text x="178" y="58" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="800" fill="#14286e">Order<tspan fill="#ff7a00">Desk</tspan></text>
+  <text x="178" y="58" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="800" fill="#14286e">Zee<tspan fill="#ff7a00">Desk</tspan></text>
   <text x="180" y="76" font-family="Arial, Helvetica, sans-serif" font-size="11" letter-spacing="2" fill="#64748b">CREATE • MANAGE • TRACK</text>
 </svg>

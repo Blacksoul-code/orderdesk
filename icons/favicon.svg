@@ -12,7 +12,6 @@
   <path fill="url(#o)" fill-rule="evenodd"
         d="M58 14H70A36 36 0 0 1 70 86H58Z M72 32H71A18 18 0 0 1 71 68H72Z"/>
 
-  <!-- Z circle -->
-  <circle cx="40" cy="50" r="36" fill="url(#b)"/>
-  <path d="M26 36H54L26 64H54" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="4" y="14" width="68" height="72" rx="16" fill="url(#b)"/>
+<path d="M22 34H54L22 66H54" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
